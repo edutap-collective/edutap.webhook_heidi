@@ -71,8 +71,17 @@ redis = ["redis>=5.0"]
 #
 # What it means in practice: the LIBRARY runs on 3.10+, the STANDALONE service
 # needs 3.13+. The image is python:3.13-slim, so it is satisfied there.
+#
+# 0.3 is the floor, and the upper bound is deliberate. 0.3.0 moves to sentry-sdk 3
+# and replaces `send_default_pii`/`include_local_variables` (removed in 3.0) with
+# `data_collection`, every category off. 0.1.x required sentry-sdk>=2.67 without an
+# upper bound, so the next resolve would have pulled sentry-sdk 3 under it and the
+# standalone service would have failed at startup. 0.2.0 also exports every
+# structlog event as an OTel log record (telemetry on and an OTLP endpoint set;
+# `EDUTAP_EXPORT_LOG_RECORDS=false` turns it off). Each minor changes what leaves
+# the process, so the bound is raised by hand.
 observability = [
-    "edutap.observability_settings>=0.1.3,<0.2; python_version >= '3.13'",
+    "edutap.observability_settings>=0.3,<0.4; python_version >= '3.13'",
 ]
 test = [
     "pytest",
