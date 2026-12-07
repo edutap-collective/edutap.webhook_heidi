@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## unreleased
 
+### Breaking
+
+- **The `[observability]` extra requires `edutap.observability_settings>=0.3,<0.4`**
+  and with it sentry-sdk 3. 0.1.x left sentry-sdk unbounded above, so the next resolve
+  would have pulled sentry-sdk 3 and the standalone service would have failed at
+  startup. With telemetry on and `OTEL_EXPORTER_OTLP_ENDPOINT` set, every structlog
+  event now also leaves as an OTel log record (`EDUTAP_EXPORT_LOG_RECORDS=false` turns
+  it off), and error reports no longer carry query string or request headers. The
+  library itself is unaffected.
+
 ### Features
 
 - **Structured logging and tracing, wired as in every eduTAP service.** The log calls
